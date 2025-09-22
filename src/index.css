@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Global theme variables ===== */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --accent-1: #7c3aed; /* vivid purple */
+  --accent-2: #06b6d4; /* cyan */
+  --accent-3: #f97316; /* orange */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* ===== Body & Background ===== */
+body {
+  @apply text-slate-100 antialiased;
+  background: linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.85),
+      rgba(3, 7, 18, 0.85)
+    ),
+    url("/image.jpg"); /* 👈 put your uploaded image as public/office-bg.png */
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  font-feature-settings: "liga" 1;
+}
+
+/* ===== Glassmorphism card ===== */
+.card-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+}
+
+/* ===== Accent button ===== */
+.btn-accent {
+  @apply inline-flex items-center gap-2 px-5 py-2 rounded-lg font-semibold shadow-lg transition-all duration-300;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  color: white;
+}
+.btn-accent:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(124, 58, 237, 0.4);
+}
+
+/* ===== Gradient glowing headings ===== */
+.h-wow {
+  background: linear-gradient(
+    90deg,
+    #fff 0%,
+    rgba(255, 255, 255, 0.9) 40%,
+    rgba(124, 58, 237, 0.9) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 2.5rem;
+  text-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+}
+
+/* ===== Floating animation ===== */
+.float-animate {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
